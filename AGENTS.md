@@ -76,3 +76,17 @@ Pinia stores use the Composition API (`defineStore("name", () => { ... })`). Opt
 8. **Object properties must be in alphabetical order.**
 9. **CSS class names must match the component name** — do not shorten or abbreviate. When the root element is a wrapper `div`, use the component name directly (e.g., `AddOperationToDate.vue` → `.add-operation-to-date`). When the root element is a specific tag (e.g., `button`, `section`), append the tag name (e.g., `.add-operation-to-date-button`).
 10. **Framework-agnostic logic belongs in `core/`** — `core/` must not depend on Nuxt, Vue, or any framework. It assumes only a browser environment. Domain helpers, storage, options, and any logic that doesn't need reactivity or the component lifecycle goes in `core/`.
+
+## Commits, pushes and tags
+
+- An agent may commit, tag, push and install without asking each time — but
+  not on every change.
+- Commit in small steps; **push** when a coherent change set is done (a
+  feature, a fix worth sharing, a docs pass), not after every tiny edit, and
+  don't let finished work sit unpushed for long.
+- **Tag** a release only at those boundaries or when the user asks; never
+  tag every commit. Say which tag you propose and why. Here `pnpm run deploy`
+  bumps the version and pushes the tag, so run it for a real release, not
+  each change.
+- This is for projects with a well-defined API and releases (a CLI, a
+  versioned tool); a loose repo just commits and pushes.
